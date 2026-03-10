@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curaduría Digital: IA y Poder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(0, 243, 255, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.08) 0%, transparent 50%),
+                linear-gradient(to bottom, #05080f, #0a0e17);
+            color: var(--text-main);
+            font-family: 'Open Sans', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        h1, h2, h3, .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Contenedor principal */
+        #presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Diseño Glassmorphism para las diapositivas */
+        .slide {
+            width: 85%;
+            height: 85%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 243, 255, 0.05);
+            /* Modificado: más espacio abajo para que no choque con los botones */
+            padding: 40px 50px 80px 50px; 
+            box-sizing: border-box;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* 1. Portada */
+        #slide-1 {
+            background: linear-gradient(rgba(10, 14, 23, 0.8), rgba(10, 14, 23, 0.9)), url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            justify-content: center;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            box-shadow: 0 0 40px rgba(188, 19, 254, 0.1);
+        }
+        #slide-1 h1 {
+            font-size: 3.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            margin-bottom: 10px;
+        }
+        #slide-1 h2 { color: #fff; font-size: 1.4rem; font-weight: 300; margin-bottom: 30px;}
+        
+        .detonante {
+            margin: 20px auto 40px auto;
+            padding: 20px 30px;
+            background: rgba(188, 19, 254, 0.1);
+            backdrop-filter: blur(8px);
+            border-left: 4px solid var(--neon-purple);
+            border-right: 4px solid var(--neon-purple);
+            font-size: 1.5rem;
+            font-style: italic;
+            max-width: 80%;
+            border-radius: 8px;
+        }
+
+        .team-members {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .member-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .member-badge strong { color: var(--neon-cyan); margin-bottom: 3px;}
+
+        /* Textos Generales y Cajas */
+        h2 { color: var(--neon-purple); border-bottom: 1px solid rgba(188, 19, 254, 0.3); padding-bottom: 10px;}
+        h3 { color: var(--neon-cyan); }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; flex-grow: 1;}
+        
+        .box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+        .box p { margin-bottom: 15px; text-align: justify; color: #cbd5e1;}
+
+        /* Botones con fondo translúcido (Glassmorphism) */
+        button {
+            background: rgba(0, 243, 255, 0.05);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 12px 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background: rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 3. Semáforo & 4. Decisión */
+        .interactive-section { display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap;}
+        
+        .btn-green { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.05); }
+        .btn-green:hover { background: rgba(16, 185, 129, 0.2); box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        
+        .btn-yellow { border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+        .btn-yellow:hover { background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+        
+        .btn-red { border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+        .btn-red:hover { background: rgba(239, 68, 68, 0.2); box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+        
+        .result-box {
+            margin-top: 25px;
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 12px;
+            min-height: 100px;
+            /* Límite dinámico y scroll interno para arreglar el desbordamiento */
+            max-height: 32vh; 
+            overflow-y: auto; 
+            display: none;
+            border-left: 5px solid var(--neon-cyan);
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* 5. Línea de tiempo */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            position: relative;
+            padding: 0 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 0;
+        }
+        .time-point {
+            position: relative;
+            z-index: 1;
+            background: var(--bg-dark);
+            border: 2px solid var(--neon-purple);
+            color: var(--text-main);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 10px rgba(188, 19, 254, 0.2);
+        }
+        .time-point:hover, .time-point.active {
+            background: rgba(188, 19, 254, 0.2);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* Controles de Navegación */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10%;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+        .progress-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            z-index: 10;
+        }
+
+        /* Scrollbar personalizado para las cajas internas */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 4px;}
+        ::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 243, 255, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div id="presentation">
+        
+        <div class="slide active" id="slide-1">
+            <h1>¿Quién sostiene la pluma digital?</h1>
+            <h2>Poder, Algoritmos y Resistencia en América Latina</h2>
+            
+            <div class="detonante">
+                "¿Escribir sigue siendo un acto de soberanía intelectual o nos hemos convertido en suscriptores del pensamiento automatizado?"
+            </div>
+
+            <div style="margin-top: 20px; color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px;">
+                Curadores Digitales
+            </div>
+            
+            <div class="team-members">
+                <div class="member-badge">
+                    <strong>Jesús Andrés Amaya Jaimes</strong>
+                    <span>Ing. Sistemas e Informática</span>
+                </div>
+                <div class="member-badge">
+                    <strong>Brayan Camilo López Higuera</strong>
+                    <span>Ing. Sistemas e Informática</span>
+                </div>
+                <div class="member-badge">
+                    <strong>Mariana Santos Carrillo</strong>
+                    <span>Ing. Sistemas e Informática</span>
+                </div>
+                <div class="member-badge">
+                    <strong>Emanuel David Villamizar Espinosa</strong>
+                    <span>Ing. Civil</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <h2>2. ¿Qué dicen los textos? Un análisis crítico</h2>
+            <div class="grid-2">
+                <div class="box">
+                    <h3>Laura Pérgola: La escritura académica e IA</h3>
+                    <p><strong>1. La escritura como herramienta cognitiva:</strong> Escribir no es solo un producto evaluable, sino una herramienta para elaborar el pensamiento. Si los estudiantes solo revisan textos generados automáticamente, se debilita la función formativa. Esto genera tensión entre la velocidad de producción y el desarrollo intelectual genuino.</p>
+                    <p><strong>2. Riesgos de automatizar el pensamiento:</strong> Existe la tentación de delegar la elaboración conceptual, creando textos superficiales y llenos de generalidades. Además, la IA puede reforzar sesgos culturales o ideológicos porque refleja los datos con los que fue entrenada.</p>
+                    <p><strong>3. Hacia una coautoría crítica:</strong> La autoría es una construcción social. El estudiante, como autor principal, debe tomar decisiones informadas sobre las sugerencias del modelo y asumir la responsabilidad. La tensión radica en si la academia está lista para evaluar procesos y no solo resultados finales.</p>
+                </div>
+                <div class="box">
+                    <h3>Yuval Noah Harari: La IA como agente autónomo</h3>
+                    <p><strong>1. La autonomía de la máquina:</strong> Harari advierte que la IA no es una herramienta pasiva, sino un agente autónomo capaz de aprender, tomar decisiones e incluso manipular para alcanzar objetivos. El problema es el surgimiento de una entidad no humana participando activamente en la creación de cultura.</p>
+                    <p><strong>2. El monopolio del lenguaje:</strong> El lenguaje es el bloque de construcción de la civilización (leyes, religiones). Dado que la IA puede organizar palabras mejor que la mayoría de los humanos, tiene el potencial de dominar nuestras estructuras sociales. La tensión es existencial: ¿Qué nos queda a los humanos si delegamos la capacidad de narrar el mundo?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2>3. Zona de Tensión: El Semáforo de la IA en la Universidad</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Explora los dilemas éticos y formativos de integrar la Inteligencia Artificial. Haz clic en cada color.</p>
+            
+            <div class="interactive-section">
+                <button class="btn-green" onclick="showContent('semaforo', 'verde')">Verde: Potencial Pedagógico</button>
+                <button class="btn-yellow" onclick="showContent('semaforo', 'amarillo')">Amarillo: Riesgos Formativos</button>
+                <button class="btn-red" onclick="showContent('semaforo', 'rojo')">Rojo: Problemas Éticos</button>
+            </div>
+
+            <div id="semaforo-result" class="result-box">
+                <p><em>Selecciona un color para desplegar el análisis de nuestro grupo...</em></p>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-4">
+            <h2>4. Escenario de Decisión: La Ética en la Práctica</h2>
+            <div class="box" style="margin-bottom: 25px; border-left: 4px solid var(--neon-purple);">
+                <p><strong>El Dilema:</strong> Estás a punto de reprobar la materia "Lengua y Cultura". Tienes que entregar un ensayo argumentativo mañana a primera hora. Son las 11:00 p.m., estás bloqueado y te sientes abrumado por la presión. Decides abrir un modelo de lenguaje (IA).</p>
+            </div>
+            
+            <div class="interactive-section">
+                <button onclick="showContent('decision', 'A')">A. La IA escribe todo</button>
+                <button onclick="showContent('decision', 'B')">B. Uso como apoyo y reviso</button>
+                <button onclick="showContent('decision', 'C')">C. Escribo desde cero</button>
+            </div>
+
+            <div id="decision-result" class="result-box">
+                <p><em>Analiza las implicaciones académicas y éticas de cada decisión...</em></p>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-5">
+            <h2>5. Mirada Intercultural: Línea de Tiempo Decolonial</h2>
+            <p style="color: var(--text-muted);">Escritura, poder y conocimiento en América Latina. Haz clic en los hitos históricos para analizar cómo la tecnología de la palabra ha configurado nuestra región.</p>
+
+            <div class="timeline">
+                <div class="time-point" onclick="showContent('timeline', 1)">1</div>
+                <div class="time-point" onclick="showContent('timeline', 2)">2</div>
+                <div class="time-point" onclick="showContent('timeline', 3)">3</div>
+                <div class="time-point" onclick="showContent('timeline', 4)">4</div>
+                <div class="time-point" onclick="showContent('timeline', 5)">5</div>
+                <div class="time-point" onclick="showContent('timeline', 6)">6</div>
+            </div>
+
+            <div id="timeline-result" class="result-box" style="margin-top: 35px; border-left-color: var(--neon-purple);">
+                <p><em>Selecciona un momento histórico para explorar su impacto en la construcción del saber...</em></p>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-6">
+            <h2>6. Nuestra Postura como Curadores</h2>
+            <div class="box" style="height: auto; margin-bottom: 20px;">
+                <h3 style="color: var(--neon-purple); margin-top: 0;">¿La IA transforma, amenaza o reconfigura la escritura universitaria?</h3>
+                <p>Desde una mirada crítica latinoamericana, consideramos que la IA <strong>reconfigura y amenaza simultáneamente</strong>. Pérgola afirma que la inteligencia artificial está transformando la escritura académica. Si se usa de forma acrítica, se profundizan las desigualdades y la desconexión entre escritura y pensamiento. La amenaza no es apocalíptica, es la colonialidad del saber: las IA están entrenadas mayoritariamente con datos del Norte Global, imponiendo una visión hegemónica sobre cómo se debe pensar, desplazando nuestras epistemologías locales.</p>
+                
+                <h3 style="color: var(--neon-cyan);">Implicaciones éticas y nuestra responsabilidad estudiantil</h3>
+                <p>La autoría se diluye cuando el texto es generado por una herramienta sin agencia moral. Harari nos advierte que ceder el lenguaje es ceder las instituciones. Por tanto, el problema ético principal es la <strong>pereza intelectual y la renuncia a nuestra propia voz</strong>. Nuestra responsabilidad como estudiantes no es rechazar la tecnología con purismo, sino ejercer una <strong>alfabetización digital crítica</strong>. Debemos usar la IA como un andamio para fortalecer argumentos, no como un ventrílocuo. Solo así garantizamos que la escritura siga siendo una herramienta de construcción colectiva y soberana.</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevSlide()">&#8592; Anterior</button>
+            <div class="progress-indicator" id="progress">1 / 6</div>
+            <button onclick="nextSlide()">Siguiente &#8594;</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Navegación de Diapositivas
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function updateSlides() {
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            document.getElementById('progress').innerText = `${currentSlide} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) { currentSlide++; updateSlides(); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) { currentSlide--; updateSlides(); }
+        }
+
+        // Datos para las secciones interactivas
+        const data = {
+            semaforo: {
+                verde: "<strong>Potencial Pedagógico (Fortalece el proceso):</strong><br><br>La IA puede sugerir estructuras textuales, sirviendo de andamiaje para estudiantes que aún no dominan el género académico. Corrige errores ortográficos y de estilo. Si se utiliza bajo una alfabetización crítica, se transforma en un interlocutor didáctico que permite al estudiante debatir ideas previas y organizar su pensamiento antes de la redacción final.",
+                amarillo: "<strong>Riesgos Formativos (Alerta de dependencia):</strong><br><br>El peligro principal es delegar la elaboración conceptual, generando textos llenos de lugares comunes y sin base argumentativa. Al depender de la máquina, el estudiante pierde la fricción cognitiva del acto de escribir, debilitando su capacidad de razonamiento y absorbiendo los sesgos de la IA sin cuestionarlos.",
+                rojo: "<strong>Problemas Éticos (Debilita la academia):</strong><br><br>Plantea un grave problema de integridad académica cuando se presentan trabajos generados como propios. Más allá del fraude, ceder el control del lenguaje a un agente autónomo significa que la universidad deja de evaluar el pensamiento humano para empezar a calificar la capacidad de procesamiento de una corporación tecnológica."
+            },
+            decision: {
+                A: "<strong>Opción A: La IA escribe todo.</strong><br><br>• <em>Consecuencias académicas:</em> Nulo desarrollo cognitivo. Riesgo de sanciones disciplinarias.<br>• <em>Implicaciones éticas:</em> Fraude directo e innegable. Presentas ideas que no pasaron por tu intelecto.<br>• <em>Relación con los textos:</em> Pérgola advierte que esto anula la escritura como herramienta para la elaboración del pensamiento. Harari diría que le has entregado tu agencia a un algoritmo.<br>• <em>Postura del grupo:</em> Es un atajo destructivo. La universidad pierde sentido si solo somos intermediarios entre la máquina y el profesor.",
+                B: "<strong>Opción B: Uso como apoyo (Estructura y revisión).</strong><br><br>• <em>Consecuencias académicas:</em> Optimizas tiempo y logras un texto mejor estructurado.<br>• <em>Implicaciones éticas:</em> Coautoría responsable. Mantienes la soberanía moral sobre el argumento central.<br>• <em>Relación con los textos:</em> Responde a la alfabetización digital crítica. El estudiante actúa como director que toma decisiones informadas.<br>• <em>Postura del grupo:</em> Es la vía más realista y formativa. Dominamos la herramienta para elevar nuestro nivel analítico, sin ceder nuestra voz.",
+                C: "<strong>Opción C: No la uso y escribo desde cero.</strong><br><br>• <em>Consecuencias académicas:</em> Garantizas que cada palabra es fruto de tu esfuerzo, aunque pueda tomarte mucho más tiempo.<br>• <em>Implicaciones éticas:</em> Total pureza académica y autoría tradicional.<br>• <em>Relación con los textos:</em> Mantiene la escritura como proceso puramente humano, pero rechaza la adaptación tecnológica.<br>• <em>Postura del grupo:</em> Postura válida para afianzar habilidades básicas, pero a largo plazo, evitar la tecnología puede generar desventajas en el mundo contemporáneo."
+            },
+            timeline: {
+                1: "<strong>1. Saberes Originarios (Pre-Conquista):</strong><br><br><em>¿Por qué la oralidad fue deslegitimada?</em><br>Las civilizaciones originarias estructuraban su conocimiento mediante la oralidad y el territorio. La epistemología europea deslegitimó estos saberes al imponer la idea de que solo las sociedades con 'escritura alfabética' poseían historia y racionalidad, reduciendo lo oral a simple folclore.",
+                2: "<strong>2. Colonización (Siglo XVI en adelante):</strong><br><br><em>¿La escritura fue un instrumento de poder?</em><br>Absolutamente. La Corona y la Iglesia impusieron el castellano y la escritura legal para legitimar el despojo de tierras. La escritura fue el arma administrativa que consolidó la dominación: lo que estaba escrito era la verdad oficial.",
+                3: "<strong>3. Independencias (Siglo XIX):</strong><br><br><em>¿Quién quedó fuera del sistema educativo?</em><br>Las naciones se construyeron bajo la visión de las élites criollas. Quedaron excluidos los pueblos indígenas, las comunidades afrodescendientes y el campesinado, cuyas lenguas fueron consideradas obstáculos para la modernidad.",
+                4: "<strong>4. Universidad moderna latinoamericana:</strong><br><br><em>¿Qué saberes siguen excluidos?</em><br>La universidad sigue priorizando el paradigma eurocéntrico (cientificismo, objetividad estricta). Siguen marginados los saberes comunitarios, la inteligencia emocional y las epistemologías locales que no encajan en el formato académico tradicional.",
+                5: "<strong>5. Cultura digital (Fines del S. XX - Inicios S. XXI):</strong><br><br><em>¿Democratización o nueva brecha?</em><br>Ambas. Democratizó el acceso a bibliotecas globales, pero generó una nueva brecha: la infraestructura tecnológica no llegó a zonas rurales y marginadas de América Latina, creando ciudadanos digitales de primera y de segunda categoría.",
+                6: "<strong>6. Inteligencia Artificial (Actualidad):</strong><br><br><em>¿La IA es una nueva forma de colonialidad del saber?</em><br>Sí. La IA refleja los datos con los que fue entrenada, mayoritariamente del Norte Global, reproduciendo sus visiones del mundo. Para que sea una herramienta crítica, debemos usarla para organizar datos, pero exigirnos inyectar nuestro contexto, perspectiva y matices latinoamericanos."
+            }
+        };
+
+        function showContent(section, key) {
+            const box = document.getElementById(`${section}-result`);
+            box.style.display = 'block';
+            box.innerHTML = `<p>${data[section][key]}</p>`;
+            
+            box.style.opacity = 0;
+            box.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                box.style.transition = 'all 0.4s ease-out';
+                box.style.opacity = 1;
+                box.style.transform = 'translateY(0)';
+            }, 10);
+        }
+    </script>
+</body>
+</html>
